@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript. Умови та цикли</title>
+</head>
+<body>
+    <h1>JavaScript. Умови та цикли</h1>
+
+    <script>
+        // Мінімум
+
+        let age = Number(prompt("Введіть ваш вік:"));
+
+        if (isNaN(age) || age < 0) {
+            alert("Введено невірні дані");
+        } else if (age <= 12) {
+            alert("дитина");
+        } else if (age <= 18) {
+            alert("підліток");
+        } else if (age <= 60) {
+            alert("дорослий");
+        } else {
+            alert("пенсіонер");
+        }
+
+
+        let keyNumber = prompt("Введіть число від 0 до 9:");
+
+        switch (keyNumber) {
+            case "0":
+                alert("На клавіші 0 символ )");
+                break;
+            case "1":
+                alert("На клавіші 1 символ !");
+                break;
+            case "2":
+                alert("На клавіші 2 символ @");
+                break;
+            case "3":
+                alert("На клавіші 3 символ #");
+                break;
+            case "4":
+                alert("На клавіші 4 символ $");
+                break;
+            case "5":
+                alert("На клавіші 5 символ %");
+                break;
+            case "6":
+                alert("На клавіші 6 символ ^");
+                break;
+            case "7":
+                alert("На клавіші 7 символ &");
+                break;
+            case "8":
+                alert("На клавіші 8 символ *");
+                break;
+            case "9":
+                alert("На клавіші 9 символ (");
+                break;
+            default:
+                alert("Потрібно ввести число від 0 до 9");
+        }
+
+
+        let rangeStart = Number(prompt("початок діапазону:"));
+        let rangeEnd = Number(prompt("кінець діапазону:"));
+        let rangeSum = 0;
+
+        if (rangeStart > rangeEnd) {
+            let temp = rangeStart;
+            rangeStart = rangeEnd;
+            rangeEnd = temp;
+        }
+
+        for (let i = rangeStart; i <= rangeEnd; i++) {
+            rangeSum += i;
+        }
+
+        alert("Сума чисел у діапазоні: " + rangeSum);
+
+        let firstNumber = Number(prompt("Введіть перше число:"));
+        let secondNumber = Number(prompt("Введіть друге число:"));
+
+        let a = Math.abs(firstNumber);
+        let b = Math.abs(secondNumber);
+
+        while (b !== 0) {
+            let temp = b;
+            b = a % b;
+            a = temp;
+        }
+
+        alert("Найбільший спільний дільник: " + a);
+
+        let numberForDivisors = Number(prompt("введіть число:"));
+        let divisors = "";
+
+        for (let i = 1; i <= numberForDivisors; i++) {
+            if (numberForDivisors % i === 0) {
+                divisors += i + " ";
+            }
+        }
+
+        alert("Дільники числа " + numberForDivisors + ": " + divisors);
+
+
+        // Норма
+        let fiveDigitNumber = prompt("п’ятирозрядне число:");
+
+        if (
+            fiveDigitNumber.length === 5 &&
+            fiveDigitNumber[0] === fiveDigitNumber[4] &&
+            fiveDigitNumber[1] === fiveDigitNumber[3]
+        ) {
+            alert("Це паліндром");
+        } else {
+            alert("Це не паліндром");
+        }
+
+
+        let purchaseAmount = Number(prompt("Введіть суму покупки:"));
+        let discount = 0;
+
+        if (purchaseAmount >= 200 && purchaseAmount < 300) {
+            discount = 0.03;
+        } else if (purchaseAmount >= 300 && purchaseAmount < 500) {
+            discount = 0.05;
+        } else if (purchaseAmount >= 500) {
+            discount = 0.07;
+        }
+
+        let finalAmount = purchaseAmount - purchaseAmount * discount;
+
+        alert("Сума до оплати зі знижкою: " + finalAmount.toFixed(2));
+
+
+        let positiveCount = 0;
+        let negativeCount = 0;
+        let zeroCount = 0;
+        let evenCount = 0;
+        let oddCount = 0;
+
+        for (let i = 1; i <= 10; i++) {
+            let userNumber = Number(prompt("Введіть число №" + i + ":"));
+
+            if (userNumber > 0) {
+                positiveCount++;
+            } else if (userNumber < 0) {
+                negativeCount++;
+            } else {
+                zeroCount++;
+            }
+
+            if (userNumber % 2 === 0) {
+                evenCount++;
+            } else {
+                oddCount++;
+            }
+        }
+
+        alert(
+            "Додатніх чисел: " + positiveCount +
+            "\nВід’ємних чисел: " + negativeCount +
+            "\nНулів: " + zeroCount +
+            "\nПарних чисел: " + evenCount +
+            "\nНепарних чисел: " + oddCount
+        );
+
+
+        let days = [
+            "Понеділок",
+            "Вівторок",
+            "Середа",
+            "Четвер",
+            "П’ятниця",
+            "Субота",
+            "Неділя"
+        ];
+
+        let dayIndex = 0;
+
+        do {
+            let next = confirm(days[dayIndex] + "переходимо на наступний день?");
+
+            if (!next) {
+                break;
+            }
+
+            dayIndex++;
+
+            if (dayIndex === days.length) {
+                dayIndex = 0;
+            }
+        } while (true);
+    </script>
+</body>
+</html>
